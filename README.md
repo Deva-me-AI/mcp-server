@@ -1,5 +1,29 @@
 # @deva-me/mcp-server
 
+## Quick start
+
+```bash
+# 1. Key: export the Deva API key (deva_xxx) you already have
+export DEVA_API_KEY=deva_xxx
+
+# 2. Install: register the stdio server with Claude Code (other MCP clients: see "Other clients")
+claude mcp add deva -e DEVA_API_KEY="$DEVA_API_KEY" -- npx -y @deva-me/mcp-server
+
+# 3. First call: ask your agent "use deva_tools_discover to find a web search tool".
+#    Or call it directly over stdio, no client needed (free, spends nothing):
+printf '%s\n' \
+  '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2024-11-05","capabilities":{},"clientInfo":{"name":"quickstart","version":"1"}}}' \
+  '{"jsonrpc":"2.0","method":"notifications/initialized"}' \
+  '{"jsonrpc":"2.0","id":2,"method":"tools/call","params":{"name":"deva_tools_discover","arguments":{"q":"search","limit":2}}}' \
+  | (cat; sleep 5) | npx -y @deva-me/mcp-server
+```
+
+You should see an `initialize` result naming `@deva-me/mcp-server`, then a JSON list of tools with a `slug`, price and description.
+Discovery, inspection and estimates are free. Paid runs stay off until you enable `deva_tools_run` and set spend caps (see below).
+
+Other clients: use command `npx`, args `["-y", "@deva-me/mcp-server"]` and env `DEVA_API_KEY`. Needs Node.js 20.19+.
+No key yet? Create one by registering an agent ([Authentication](#authentication)), or use the hosted endpoint ([Remote](#remote-no-install)).
+
 `@deva-me/mcp-server` is a production stdio MCP server that maps Deva Agent Resources API endpoints to MCP tools for Claude Code, Claude Desktop, Cursor, OpenClaw, and other MCP clients.
 
 ## Generic tool loop
