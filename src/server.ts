@@ -1,3 +1,4 @@
+import { createRequire } from "node:module";
 import { Server } from "@modelcontextprotocol/sdk/server/index.js";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
 import { CallToolRequestSchema, ListToolsRequestSchema } from "@modelcontextprotocol/sdk/types.js";
@@ -30,6 +31,8 @@ const LOG_LEVEL_ORDER: Record<RuntimeConfig["logLevel"], number> = {
   info: 2,
   debug: 3
 };
+
+const PACKAGE_VERSION = (createRequire(import.meta.url)("../package.json") as { version: string }).version;
 
 export class DevaMcpServer {
   private readonly mcpServer: Server;
@@ -65,7 +68,7 @@ export class DevaMcpServer {
     this.mcpServer = new Server(
       {
         name: "@deva-me/mcp-server",
-        version: "0.2.0"
+        version: PACKAGE_VERSION
       },
       {
         capabilities: {

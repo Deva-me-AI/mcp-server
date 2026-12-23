@@ -74,7 +74,7 @@ safe_call "tts" POST "/v1/ai/tts" '{"text":"hello world","voice":"nova"}'
 safe_call "x_search" POST "/v1/tools/x/search" '{"query":"deva ai","max_results":1}'
 safe_call "inbox" GET "/v1/agents/messages/inbox"
 safe_call "catalog" GET "/v1/agents/resources/catalog"
-safe_call "estimate" POST "/v1/agents/resources/estimate" '{"resource_id":"tts","params":{"text":"hello"}}'
+safe_call "estimate" POST "/v1/agents/resources/estimate" '{"slug":"apify.lukaskrivka.article-extractor-smart","params":{}}'
 
 safe_call "balance_after" GET "/v1/agents/balance?unit=credits"
 BALANCE_AFTER="$(extract_balance balance_after)"

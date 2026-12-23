@@ -1,6 +1,6 @@
 {
   "name": "@deva-me/mcp-server",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Deva MCP server exposing Deva Agent Resources REST API tools",
   "type": "module",
   "main": "dist/index.js",
@@ -20,7 +20,10 @@
     "test:watch": "vitest",
     "test:e2e:live": "bash test/e2e-live.sh",
     "lint": "eslint .",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "test:release": "node --test scripts/release.test.mjs",
+    "test:pack": "node scripts/smoke-pack.mjs",
+    "prepack": "npm run build"
   },
   "keywords": [
     "mcp",
@@ -42,5 +45,12 @@
     "typescript": "^5.7.3",
     "typescript-eslint": "^8.72.1",
     "vitest": "^4.1.12"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Deva-me-AI/mcp-server.git"
+  },
+  "publishConfig": {
+    "access": "public"
   }
 }
