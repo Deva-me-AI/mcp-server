@@ -84,7 +84,12 @@ export async function loadConfig(): Promise<RuntimeConfig> {
       },
       tool_policy: normalizeToolPolicyConfig(parsed.tool_policy)
     };
-  } catch {
+  } catch (error) {
+    if ((error as NodeJS.ErrnoException).code !== "ENOENT") {
+      // Never overwrite an existing file: it may hold API keys that cannot be recovered.
+      const reason = error instanceof Error ? error.message : String(error);
+      throw new Error(`Cannot read config file ${configPath}: ${reason}. Fix or remove the file and restart; it was left untouched.`, { cause: error });
+    }
     await saveConfigFile(configPath, fileConfig);
   }
 
