@@ -124,7 +124,7 @@ export class DevaClient {
 
     let attempt = 0;
     let waitMs = 300;
-    const maxRetries = options.maxRetries ?? 3;
+    const maxRetries = options.maxRetries ?? (options.method === "GET" ? 3 : 0);
 
     while (true) {
       const controller = new AbortController();

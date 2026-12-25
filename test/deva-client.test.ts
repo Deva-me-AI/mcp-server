@@ -51,6 +51,24 @@ describe("DevaClient", () => {
     expect(fetchMock).toHaveBeenCalledTimes(2);
   });
 
+  it.each([502, 503, 429, 500])("does not resend a POST after HTTP %s", async status => {
+    const fetchMock = vi.fn(async () => new Response(JSON.stringify({ message: "x" }), { status }));
+    const client = new DevaClient(makeConfig(), () => "deva_test", { fetch: fetchMock });
+    await expect(client.request({ method: "POST", path: "/v1/x", body: {} })).rejects.toBeInstanceOf(DevaError);
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+  });
+
+  it("does not resend a POST after a timeout or network error", async () => {
+    for (const err of [Object.assign(new Error("t"), { name: "AbortError" }), new Error("network")]) {
+      const fetchMock = vi.fn(async () => {
+        throw err;
+      });
+      const client = new DevaClient(makeConfig(), () => "deva_test", { fetch: fetchMock });
+      await expect(client.request({ method: "POST", path: "/v1/x", body: {} })).rejects.toBeDefined();
+      expect(fetchMock).toHaveBeenCalledTimes(1);
+    }
+  });
+
   it("parses x402 payment challenge from response body", async () => {
     const fetchMock = vi.fn(async () => {
       return new Response(
